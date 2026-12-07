@@ -1,6 +1,7 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
@@ -10,8 +11,8 @@ import java.util.TreeMap;
  * @author Seth Snowden, 12/6/2026
  *
  * Reads a text file into a List of words, then counts how often each word
- * occurs using a TreeMap, timing it, and prints the 5 most frequent words
- * longer than 6 characters.
+ * occurs using a TreeMap and then a HashMap, timing each one. For each map it
+ * prints the 5 most frequent words longer than 6 characters.
  *
  * Words are anything separated by white space. Commas, periods, question marks
  * and exclamation points are removed, and all words are lower-cased so the
@@ -41,7 +42,14 @@ public class WordCounter {
 		System.out.println("TreeMap top " + TOP_COUNT + ":");
 		printTop(treeCounts);
 		long treeTime = System.nanoTime() - start;
-		System.out.printf("TreeMap time: %.3f ms%n", treeTime / 1_000_000.0);
+		System.out.printf("TreeMap time: %.3f ms%n%n", treeTime / 1_000_000.0);
+
+		start = System.nanoTime();
+		Map<String, Integer> hashCounts = countWords(words, new HashMap<>());
+		System.out.println("HashMap top " + TOP_COUNT + ":");
+		printTop(hashCounts);
+		long hashTime = System.nanoTime() - start;
+		System.out.printf("HashMap time: %.3f ms%n", hashTime / 1_000_000.0);
 	}
 
 	/**

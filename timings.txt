@@ -1,0 +1,17 @@
+Read 215844 words from mobydick.txt
+
+TreeMap top 5:
+  chapter: 304
+  captain: 274
+  through: 227
+  queequeg: 189
+  himself: 185
+TreeMap time: 77.238 ms
+
+HashMap top 5:
+  chapter: 304
+  captain: 274
+  through: 227
+  queequeg: 189
+  himself: 185
+HashMap time: 42.147 ms
